@@ -12,8 +12,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu, macos]
-        #extends: ["", "pkgs-eigen5", "pkgs-full", "pkgs-nanobind"]
-        extends: [""]
+        extends: ["", "pkgs-cpp17", "pkgs-cpp20"]
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32

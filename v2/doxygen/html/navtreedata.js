@@ -75,8 +75,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"ABInertia_8h_source.html",
-"namespacemembers_vars.html"
+"_a_b_inertia_8h_source.html",
+"index.html#autotoc_md10"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

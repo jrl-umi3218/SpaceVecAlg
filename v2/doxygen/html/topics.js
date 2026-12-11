@@ -1,4 +1,4 @@
 var topics =
 [
-    [ "Convert to and from sva types", "group___conversions.html", "group___conversions" ]
+    [ "Convert to and from sva types", "group__Conversions.html", "group__Conversions" ]
 ];

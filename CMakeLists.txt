@@ -30,13 +30,13 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 # -------
 jrl_option(BUILD_TESTING "Build testing." ON)
 jrl_option(BENCHMARKS "Generate benchmark." OFF)
-jrl_option(NANOBIND_BINDINGS "Build nanobind Python bindings" ON)
+jrl_option(PYTHON_BINDING "Build Python bindings" ON)
 jrl_option(
-  NANOBIND_DOCUMENTATION
-  "Build nanobind documentation"
+  PYTHON_DOCUMENTATION
+  "Build Python binding documentation"
   OFF
   CONDITION
-  NANOBIND_BINDINGS
+  PYTHON_BINDING
   FALLBACK
   OFF)
 jrl_option(BUILD_DOCUMENTATION "Whether doxygen documentation should be built"
@@ -50,8 +50,6 @@ jrl_option(
   FALLBACK
   OFF)
 
-# Disable old python bindings jrl_option(PYTHON_BINDING "Build cython Python
-# bindings" OFF)
 jrl_print_options_summary()
 
 # ------------
@@ -90,19 +88,16 @@ if(BUILD_DOCUMENTATION)
   endif()
 endif()
 
-if(NANOBIND_BINDINGS)
+if(PYTHON_BINDING)
   message(STATUS "[${PROJECT_NAME}] Building Python bindings")
   jrl_find_python(3.8 REQUIRED COMPONENTS Interpreter Development.Module)
   jrl_find_nanobind(CONFIG REQUIRED)
   jrl_find_package(nanoeigenpy CONFIG REQUIRED)
-  if(NANOBIND_DOCUMENTATION)
+  if(PYTHON_DOCUMENTATION)
     include(cmake/get-sphinx-cmake.cmake)
   endif()
   add_subdirectory(binding/nanobind)
 endif()
-
-# Disable cython bindings if(PYTHON_BINDING) add_subdirectory(binding/python)
-# endif()
 
 # Export the package files (headers, targets, config files, etc.)
 jrl_export_package()

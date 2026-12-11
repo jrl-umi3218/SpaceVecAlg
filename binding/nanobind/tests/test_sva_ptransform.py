@@ -212,3 +212,15 @@ def test_sinc_inv():
     assert np.isclose(dummy_sinc_inv(eps), sva.sinc_inv(eps), atol=TOL)
     assert np.isclose(dummy_sinc_inv(np.sqrt(eps)), sva.sinc_inv(np.sqrt(eps)), atol=TOL)
     assert np.isclose(dummy_sinc_inv(np.sqrt(np.sqrt(eps))), sva.sinc_inv(np.sqrt(np.sqrt(eps))), atol=TOL)
+
+def test_angle_axis_constructor():
+    rotation = eigen.AngleAxis(np.pi / 4, np.array([0.0, 1.0, 0.0]))
+    translation = np.array([1.0, 2.0, 3.0])
+    assert np.allclose(sva.PTransformd(rotation, translation).rotation(), rotation.matrix())
+    assert np.allclose(sva.PTransformd(rotation).rotation(), rotation.matrix())
+
+def test_inertia_to_origin():
+    inertia = np.diag([1.0, 2.0, 3.0])
+    com = np.array([0.1, 0.2, 0.3])
+    result = sva.inertiaToOrigin(inertia, 4.0, com, np.eye(3))
+    assert result.shape == (3, 3)

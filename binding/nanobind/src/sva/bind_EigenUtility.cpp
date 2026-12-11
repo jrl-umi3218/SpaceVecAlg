@@ -1,4 +1,4 @@
-#include <SpaceVecAlg/EigenUtility.h>
+#include <SpaceVecAlg/SpaceVecAlg>
 
 #include <nanobind/eigen/dense.h>
 #include <nanobind/nanobind.h>
@@ -23,4 +23,9 @@ void bind_EigenUtility(nb::module_ & m)
   m.def(
       "vector6ToCrossDualMatrix", [](const Vec6 & v) { return sva::vector6ToCrossDualMatrix(v); }, nb::arg("vec"),
       "Convert a 6D vector to a spatial dual cross product matrix (6x6)");
+
+  m.def(
+      "inertiaToOrigin", [](const Mat3 & inertia, double mass, const Vec3 & com, const Mat3 & rotation)
+      { return sva::inertiaToOrigin(inertia, mass, com, rotation); }, nb::arg("inertia"), nb::arg("mass"),
+      nb::arg("com"), nb::arg("rotation"), "Transform an inertia matrix from the center of mass to the origin");
 }

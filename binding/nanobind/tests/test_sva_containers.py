@@ -120,3 +120,28 @@ def test_admittancevecd_list():
     av = create_random_av()
     v5 = [av] * 100
     assert all(av == vi for vi in v5)
+
+def test_bound_containers():
+    pt = sva.PTransformd.Identity()
+    mv = sva.MotionVecd.Zero()
+    fv = sva.ForceVecd.Zero()
+
+    pts = sva.PTransformdVector([pt])
+    mvs = sva.MotionVecdVector(mv)
+    fvs = sva.ForceVecdVector([fv])
+    nested = sva.MotionVecdVectorVector([mvs])
+    variadic = sva.MotionVecdVector(mv, mv)
+
+    assert len(pts) == 1
+    assert len(mvs) == 1
+    assert len(fvs) == 1
+    assert len(nested) == 1
+    assert len(variadic) == 2
+    assert nested[0][0] == mv
+
+    pts.append(pt)
+    mvs.append(mv)
+    fvs.append(fv)
+    assert len(pts) == 2
+    assert len(mvs) == 2
+    assert len(fvs) == 2

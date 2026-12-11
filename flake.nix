@@ -37,11 +37,10 @@
               "doc"
             ];
             cmakeFlags = [
-              (lib.cmakeBool "PYTHON_BINDINGS" false)
               (lib.cmakeBool "BUILD_DOCUMENTATION" true)
               (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
-              (lib.cmakeBool "NANOBIND_BINDINGS" true)
-              (lib.cmakeBool "NANOBIND_DOCUMENTATION" true)
+              (lib.cmakeBool "PYTHON_BINDING" true)
+              (lib.cmakeBool "PYTHON_DOCUMENTATION" true)
               (lib.cmakeBool "BUILD_TESTING" false)
             ];
             nativeBuildInputs = with pkgs-final; [
@@ -61,6 +60,7 @@
             propagatedBuildInputs = with pkgs-final; [
               eigen
               boost
+              python3Packages.numpy
               python3Packages.nanoeigenpy
               python3Packages.nanobind
             ];

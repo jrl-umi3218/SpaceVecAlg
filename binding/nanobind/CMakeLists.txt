@@ -76,7 +76,7 @@ install(
   PATTERN "*.so"
   PATTERN "*.pyd")
 
-if(NANOBIND_DOCUMENTATION)
+if(PYTHON_DOCUMENTATION)
   sphinx_add_docs(
     docs
     ALL

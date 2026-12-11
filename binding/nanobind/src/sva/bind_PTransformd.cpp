@@ -1,5 +1,6 @@
 #include <SpaceVecAlg/SpaceVecAlg>
 
+#include <Eigen/Geometry>
 #include <nanobind/eigen/dense.h>
 #include <nanobind/nanobind.h>
 #include <nanobind/stl/string.h>
@@ -26,8 +27,14 @@ void bind_PTransformd(nb::module_ & sva)
            nb::arg("rotation"), nb::arg("translation"))
       .def(nb::init<const Eigen::Quaterniond &, const Vec3 &>(), "Constructor from quaternion and translation vector",
            nb::arg("quaternion"), nb::arg("translation"))
+      .def(
+          "__init__", [](PT * self, const Eigen::AngleAxisd & rotation, const Vec3 & translation)
+          { new(self) PT(rotation.toRotationMatrix(), translation); }, nb::arg("rotation"), nb::arg("translation"))
       .def(nb::init<const Mat3 &>(), "Constructor from rotation matrix", nb::arg("rotation"))
       .def(nb::init<const Eigen::Quaterniond &>(), "Constructor from quaternion", nb::arg("quaternion"))
+      .def(
+          "__init__", [](PT * self, const Eigen::AngleAxisd & rotation) { new(self) PT(rotation.toRotationMatrix()); },
+          nb::arg("rotation"))
       .def(nb::init<const Vec3 &>(), "Constructor from translation vector", nb::arg("translation"))
       .def(nb::init<const PT &>(), "Copy constructor")
       .def_static("Identity", &PT::Identity, "Creates an identity transformation")

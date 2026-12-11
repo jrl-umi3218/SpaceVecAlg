@@ -8,19 +8,35 @@ on:
     branches:
     - "**"
   push:
-    paths-ignore:
-    - doc/**
-    - README.md
-    - ".github/workflows/build.yml"
-    - ".pre-commit-config.yaml"
     branches:
     - "**"
     tags:
     - v*
+  # Keep the workflow active for ignored-only changes so the required check
+  # can report a successful package skip.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      package: ${{ steps.filter.outputs.package }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: dorny/paths-filter@v4
+      id: filter
+      with:
+        filters: |
+          package:
+            - '**'
+            - '!doc/**'
+            - '!README.md'
+            - '!.github/workflows/build.yml'
+            - '!.pre-commit-config.yaml'
   package:
-    # Temporarely disable for nix-nanobind pr #74
-    if: false
+    needs: changes
+    if: needs.changes.outputs.package == 'true' || startsWith(github.ref, 'refs/tags/')
     uses: jrl-umi3218/github-actions/.github/workflows/package-project.yml@master
     with:
       deps: '["jrl-umi3218/RBDyn"]'

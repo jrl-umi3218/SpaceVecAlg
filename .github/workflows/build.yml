@@ -65,16 +65,16 @@ jobs:
         build-type: ${{ matrix.build-type }}
         ubuntu: |
           apt: python-pytest python3-pytest python-numpy python3-numpy python-coverage python3-coverage python-setuptools python3-setuptools libeigen3-dev doxygen doxygen-latex libboost-all-dev
-          pip: coverage pytest numpy nanobind
+          pip: coverage pytest numpy nanobind typing_extensions
           github:
             - path: Simple-Robotics/nanoeigenpy
         macos: |
           brew: eigen boost gcc
-          pip: coverage pytest numpy nanobind
+          pip: coverage pytest numpy nanobind typing_extensions
           github:
             - path: Simple-Robotics/nanoeigenpy
         windows: |
-          pip: coverage pytest numpy nanobind
+          pip: coverage pytest numpy nanobind typing_extensions
           github:
             - path: Simple-Robotics/nanoeigenpy
             - path: eigen-mirror/eigen

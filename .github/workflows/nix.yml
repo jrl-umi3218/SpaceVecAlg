@@ -30,11 +30,12 @@ jobs:
       - run: nix build -L
       - run: nix build -L .#spacevecalg.doc
       - name: Deploy to GitHub Pages (temporarely for nix-nanobind branch)
+        # Only run on master branch and for one configuration
+        if: matrix.os == 'ubuntu-latest' && matrix.extends == '' && github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GH_PAGES_TOKEN }}
           publish_dir: ./result-doc/share/doc/sva
-          destination_dir: v2
   check:
     if: always()
     name: check-macos-linux-nix

@@ -13,6 +13,7 @@ endif()
 target_include_directories(
   SpaceVecAlg INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
                         $<INSTALL_INTERFACE:include>)
+target_link_libraries(SpaceVecAlg INTERFACE Eigen3::Eigen)
 
 jrl_target_headers(
   SpaceVecAlg

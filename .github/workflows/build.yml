@@ -76,9 +76,9 @@ jobs:
         windows: |
           pip: coverage pytest numpy nanobind typing_extensions
           github:
-            - path: Simple-Robotics/nanoeigenpy
             - path: eigen-mirror/eigen
               ref: 3.4.1
+            - path: Simple-Robotics/nanoeigenpy
     - name: Build and test
       uses: jrl-umi3218/github-actions/build-cmake-project@master
       with:

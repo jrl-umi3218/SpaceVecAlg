@@ -48,13 +48,6 @@ Description: SpaceVecAlg API documentation
  .
  This package provides the complete API documentation in HTML format.
 
-#PYTHON2 Package: python-spacevecalg
-#PYTHON2 Section: python
-#PYTHON2 Architecture: any
-#PYTHON2 Depends: ${python:Depends}, ${misc:Depends}, ${shlibs:Depends}, python-eigen
-#PYTHON2 Description: SpaceVecAlg Python bindings
-#PYTHON2  Python bindings for the SpaceVecAlg library. Compatible with Python 2.
-
 Package: python3-spacevecalg
 Section: python
 Architecture: any

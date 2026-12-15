@@ -1,3 +1,0 @@
-[submodule "cmake-v2"]
-	path = cmake-v2
-	url = https://github.com/ahoarau/jrl-cmakemodules.git

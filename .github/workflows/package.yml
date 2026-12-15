@@ -6,17 +6,19 @@ on:
     - package-release
   pull_request:
     branches:
-    - "**"
+    - "master"
   push:
     branches:
-    - "**"
+    - "master"
     tags:
     - v*
   # Keep the workflow active for ignored-only changes so the required check
   # can report a successful package skip.
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   changes:
     runs-on: ubuntu-latest

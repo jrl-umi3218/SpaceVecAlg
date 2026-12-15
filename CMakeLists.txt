@@ -91,7 +91,20 @@ endif()
 if(PYTHON_BINDING)
   message(STATUS "[${PROJECT_NAME}] Building Python bindings")
   jrl_find_python(3.8 REQUIRED COMPONENTS Interpreter Development.Module)
-  jrl_find_nanobind(CONFIG REQUIRED)
+
+  jrl_find_nanobind(CONFIG QUIET)
+  if(NOT nanobind_FOUND)
+    set(nanobind_GIT_REPOSITORY "https://github.com/wjakob/nanobind")
+    set(nanobind_GIT_TAG "v2.10.2")
+    include(FetchContent)
+    FetchContent_Declare(
+      nanobind
+      GIT_REPOSITORY ${nanobind_GIT_REPOSITORY}
+      GIT_TAG ${nanobind_GIT_TAG}
+      GIT_SHALLOW True)
+    FetchContent_MakeAvailable(nanobind)
+  endif()
+
   jrl_find_package(nanoeigenpy CONFIG REQUIRED)
   if(PYTHON_DOCUMENTATION)
     include(cmake/get-sphinx-cmake.cmake)

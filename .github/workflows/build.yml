@@ -84,7 +84,8 @@ jobs:
       with:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
-        windows-options: -DCMAKE_PREFIX_PATH=C:/devel/install
+        # FIXME: Missing boost dependencies to enable tests
+        windows-options: -DCMAKE_PREFIX_PATH=C:/devel/install -DBUILD_TESTING=OFF
   check:
     if: always()
     name: check-build

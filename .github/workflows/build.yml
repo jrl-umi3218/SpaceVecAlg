@@ -85,7 +85,7 @@ jobs:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
         # FIXME: Missing boost dependencies to enable tests
-        windows-options: -DCMAKE_PREFIX_PATH=C:/devel/install -DBUILD_TESTING=OFF
+        windows-options: -DCMAKE_PREFIX_PATH=C:/devel/install -DBUILD_TESTING=OFF -DPYTHON_BINDING=OFF
   check:
     if: always()
     name: check-build

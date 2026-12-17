@@ -13,11 +13,11 @@ concurrency:
 
 jobs:
   nix:
-    runs-on: "${{ matrix.os }}-latest"
+    runs-on: "${{ matrix.os }}"
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu, macos]
+        os: [ubuntu-latest, macos-latest]
         extends: ["", "pkgs-cpp17", "pkgs-cpp20"]
     steps:
       - uses: actions/checkout@v7
@@ -29,14 +29,25 @@ jobs:
           extraPullNames: "ros,gepetto"
       - run: nix flake check -L
       - run: nix build -L
-      - run: nix build -L .#spacevecalg.doc
-      - name: Deploy to GitHub Pages (temporarely for nix-nanobind branch)
+      - name: Build Documentation
+        if: matrix.os == 'ubuntu-latest' && matrix.extends == ''
+        run: nix build -L .#spacevecalg.doc
+      - name: Deploy Doxygen to GitHub Pages
         # Only run on master branch and for one configuration
         if: matrix.os == 'ubuntu-latest' && matrix.extends == '' && github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.GH_PAGES_TOKEN }}
-          publish_dir: ./result-doc/share/doc/sva
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./result-doc/share/doc/sva/doxygen/html
+          destination_dir: doxygen/HEAD
+      - name: Deploy Sphinx doc to GitHub Pages
+        # Only run on master branch and for one configuration
+        if: matrix.os == 'ubuntu-latest' && matrix.extends == '' && github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./result-doc/share/doc/sva/nanobind/html
+          destination_dir: nanobind/HEAD
   check:
     if: always()
     name: check-macos-linux-nix

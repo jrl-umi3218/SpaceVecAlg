@@ -1,14 +1,9 @@
 var searchData=
 [
-  ['rbinertia_93',['RBInertia',['../classsva_1_1RBInertia.html#a73b8ab1ffe411e38ed377d703fecc9c4',1,'sva::RBInertia::RBInertia()'],['../classsva_1_1RBInertia.html#a9c14050634eced8cf16c86bfff66a9e2',1,'sva::RBInertia::RBInertia(T m, const vector3_t &amp;h, const matrix3_t &amp;I)'],['../classsva_1_1RBInertia.html#aaada1412b73b025064c577e99cf427bc',1,'sva::RBInertia::RBInertia(T m, const vector3_t &amp;h, const Eigen::TriangularView&lt; matrix3_t, Eigen::Lower &gt; &amp;ltI)'],['../classsva_1_1RBInertia.html',1,'sva::RBInertia&lt; T &gt;']]],
-  ['rbinertia_2eh_94',['RBInertia.h',['../RBInertia_8h.html',1,'']]],
-  ['rbinertiad_95',['RBInertiad',['../namespacesva.html#ac56f2d381429fa55047d24d79ac9ae82',1,'sva']]],
-  ['readme_2emd_96',['README.md',['../README_8md.html',1,'']]],
-  ['righthanded_97',['RightHanded',['../namespacesva_1_1conversions.html#adfa051e762e1b8048e916c9297df6ac9',1,'sva::conversions']]],
-  ['rotation_98',['rotation',['../classsva_1_1PTransform.html#abe85e6a061e0cc567af97b8788ff2a6e',1,'sva::PTransform::rotation() const'],['../classsva_1_1PTransform.html#a6c66d2b5851aa5092b6645b88c2978aa',1,'sva::PTransform::rotation()']]],
-  ['rotationerror_99',['rotationError',['../namespacesva.html#a72766cf4e27ceef9a9f9b3f1ce2fe090',1,'sva']]],
-  ['rotationvelocity_100',['rotationVelocity',['../namespacesva.html#ab2ce9031d170d97124f380187793a827',1,'sva']]],
-  ['rotx_101',['RotX',['../namespacesva.html#a1ce4f59c87b552689bffdf299e37e0c1',1,'sva']]],
-  ['roty_102',['RotY',['../namespacesva.html#a7e56746de411183078e1e5df538c1d00',1,'sva']]],
-  ['rotz_103',['RotZ',['../namespacesva.html#ad7f420fd210b69a09079042b63ac1fc8',1,'sva']]]
+  ['identity_0',['Identity',['../classsva_1_1PTransform.html#afcf6e0fa0a604acfbd8290e925f616c3',1,'sva::PTransform']]],
+  ['impedancevec_1',['ImpedanceVec',['../classsva_1_1ImpedanceVec.html',1,'sva::ImpedanceVec&lt; T &gt;'],['../classsva_1_1ImpedanceVec.html#a883d518b905e9f5713032106108b6f07',1,'sva::ImpedanceVec::ImpedanceVec()'],['../classsva_1_1ImpedanceVec.html#a521286301a765cfe57cdc773bd6fdf96',1,'sva::ImpedanceVec::ImpedanceVec(const vector6_t &amp;vec)'],['../classsva_1_1ImpedanceVec.html#abcdc938fd51bb1ce9c993a7587990b1a',1,'sva::ImpedanceVec::ImpedanceVec(const vector3_t &amp;angular, const vector3_t &amp;linear)'],['../classsva_1_1ImpedanceVec.html#af3c5f6573c5551196f116f3f76f0c5d7',1,'sva::ImpedanceVec::ImpedanceVec(T angular, T linear)']]],
+  ['inertia_2',['inertia',['../classsva_1_1ABInertia.html#af29d625f832c2b8eae2e3d5b92a0d8df',1,'sva::ABInertia::inertia()'],['../classsva_1_1RBInertia.html#a9bd37d109db9a02a6adc7ee4173568ed',1,'sva::RBInertia::inertia()']]],
+  ['installing_3',['Installing',['../index.html#autotoc_md2',1,'']]],
+  ['inv_4',['inv',['../classsva_1_1PTransform.html#a3eb005923b840a6f6dd7d278170bd6dc',1,'sva::PTransform']]],
+  ['invmul_5',['invMul',['../classsva_1_1PTransform.html#a14a63cb9912562a00d761f53d18be649',1,'sva::PTransform::invMul(const MotionVec&lt; T &gt; &amp;mv) const'],['../classsva_1_1PTransform.html#a926b1150bacc8c4136c165a9ee5aae93',1,'sva::PTransform::invMul(const Eigen::MatrixBase&lt; Derived &gt; &amp;mv, Eigen::MatrixBase&lt; Derived &gt; &amp;result) const']]]
 ];

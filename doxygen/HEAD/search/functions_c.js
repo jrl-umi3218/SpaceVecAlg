@@ -1,10 +1,7 @@
 var searchData=
 [
-  ['sinc_231',['sinc',['../namespacesva.html#a123844a3edbd3f1e68aacc22225a2a07',1,'sva']]],
-  ['sinc_5finv_232',['sinc_inv',['../namespacesva.html#a3cad8a4ff91f4aace786395eaaef6834',1,'sva']]],
-  ['so3jacf2_233',['SO3JacF2',['../namespacesva_1_1details.html#a883e8c0f6306d2bb332102eeb8b63bfc',1,'sva::details']]],
-  ['so3rightjacinv_234',['SO3RightJacInv',['../namespacesva.html#ad84f4918ff3ed3ac179509e74d1f7527',1,'sva']]],
-  ['so3rightjacinvdot_235',['SO3RightJacInvDot',['../namespacesva.html#a4991725f3279033485d5e4636ce5a794',1,'sva']]],
-  ['sqrt_236',['sqrt',['../namespacesva_1_1details.html#a133875c70a5d1e6e3e8d06be8f281318',1,'sva::details']]],
-  ['sqrtnewtonraphson_237',['sqrtNewtonRaphson',['../namespacesva_1_1details.html#af47c1a73daa47bf2c55b6596b718541e',1,'sva::details']]]
+  ['toaffine_0',['toAffine',['../namespacesva_1_1conversions.html#a9c9d2f60340cab5f14d7167888038844',1,'sva::conversions']]],
+  ['tohomogeneous_1',['toHomogeneous',['../namespacesva_1_1conversions.html#a8aa4d55483d5148cc128188eca49b93e',1,'sva::conversions']]],
+  ['translation_2',['translation',['../classsva_1_1PTransform.html#ad64d1a5db7b1929031d2fb2c23537b27',1,'sva::PTransform::translation() const'],['../classsva_1_1PTransform.html#ab453cf8ecae0c67a750eec1c8ee2dcf3',1,'sva::PTransform::translation()']]],
+  ['transmul_3',['transMul',['../classsva_1_1PTransform.html#a94daf49e5b54e9f43179f3f001bf6fe8',1,'sva::PTransform::transMul(const ForceVec&lt; T &gt; &amp;fv) const'],['../classsva_1_1PTransform.html#a5ddaf74480426cf4bb0596be863696ab',1,'sva::PTransform::transMul(const Eigen::MatrixBase&lt; Derived &gt; &amp;fv, Eigen::MatrixBase&lt; Derived &gt; &amp;result) const'],['../classsva_1_1PTransform.html#a6884642f8a60b91c458dd26680f82153',1,'sva::PTransform::transMul(const RBInertia&lt; T &gt; &amp;rbI) const'],['../classsva_1_1PTransform.html#a4618803c8ee6c03daedcb94ee11db69e',1,'sva::PTransform::transMul(const ABInertia&lt; T &gt; &amp;rbI) const']]]
 ];

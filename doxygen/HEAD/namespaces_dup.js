@@ -1,15 +1,22 @@
 var namespaces_dup =
 [
-    [ "Eigen", "namespaceEigen.html", [
-      [ "Matrix3", "namespaceEigen.html#ac4d27bf92869006caf1413e5d218e2f1", null ],
-      [ "Matrix6", "namespaceEigen.html#aad6321e28b97dd47986f2187fa21be1e", null ],
-      [ "Matrix6d", "namespaceEigen.html#a3e65eb0c6b911896bd105a6e84b0a187", null ],
-      [ "Vector3", "namespaceEigen.html#a55408ba932fc7d1707bd7adc7e5e930f", null ],
-      [ "Vector6", "namespaceEigen.html#a664778266262bbdb1d1b2776bef25c7d", null ],
-      [ "Vector6d", "namespaceEigen.html#acdb6a5c038a9c26a61b0187b696b2630", null ],
-      [ "vector3ToCrossMatrix", "namespaceEigen.html#a34d0d0706dc16ae0358433af740a48fd", null ],
-      [ "vector6ToCrossDualMatrix", "namespaceEigen.html#a2964e2c4bbe44365032512d28ce500ee", null ],
-      [ "vector6ToCrossMatrix", "namespaceEigen.html#a843e61000f53c05966116a6dead6d7cb", null ]
-    ] ],
-    [ "sva", "namespacesva.html", "namespacesva" ]
+    [ "sva", null, [
+      [ "conversions", "namespacesva_1_1conversions.html", [
+        [ "affine3_t", "namespacesva_1_1conversions.html#a8113831c34d41a965f9fb03bc99ac0fa", null ],
+        [ "fromAffine", "namespacesva_1_1conversions.html#aa8c07380f6d75944f835dd25430904ed", null ],
+        [ "fromHomogeneous", "namespacesva_1_1conversions.html#a6e34e04936ffef6648a56081c0a941e8", null ],
+        [ "toAffine", "namespacesva_1_1conversions.html#a9c9d2f60340cab5f14d7167888038844", null ],
+        [ "toHomogeneous", "namespacesva_1_1conversions.html#a8aa4d55483d5148cc128188eca49b93e", null ],
+        [ "LeftHanded", "namespacesva_1_1conversions.html#a6bf64591c3e46c0a00767a33150595d5", null ],
+        [ "RightHanded", "namespacesva_1_1conversions.html#adfa051e762e1b8048e916c9297df6ac9", null ]
+      ] ],
+      [ "ABInertia", "classsva_1_1ABInertia.html", "classsva_1_1ABInertia" ],
+      [ "AdmittanceVec", "classsva_1_1AdmittanceVec.html", "classsva_1_1AdmittanceVec" ],
+      [ "DllDirectoryManager", "classsva_1_1DllDirectoryManager.html", "classsva_1_1DllDirectoryManager" ],
+      [ "ForceVec", "classsva_1_1ForceVec.html", "classsva_1_1ForceVec" ],
+      [ "ImpedanceVec", "classsva_1_1ImpedanceVec.html", "classsva_1_1ImpedanceVec" ],
+      [ "MotionVec", "classsva_1_1MotionVec.html", "classsva_1_1MotionVec" ],
+      [ "PTransform", "classsva_1_1PTransform.html", "classsva_1_1PTransform" ],
+      [ "RBInertia", "classsva_1_1RBInertia.html", "classsva_1_1RBInertia" ]
+    ] ]
 ];

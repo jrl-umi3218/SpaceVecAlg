@@ -1,15 +1,12 @@
 var searchData=
 [
-  ['conversions_104',['conversions',['../namespacesva_1_1conversions.html',1,'sva']]],
-  ['details_105',['details',['../namespacesva_1_1details.html',1,'sva']]],
-  ['sinc_106',['sinc',['../namespacesva.html#a123844a3edbd3f1e68aacc22225a2a07',1,'sva']]],
-  ['sinc_5finv_107',['sinc_inv',['../namespacesva.html#a3cad8a4ff91f4aace786395eaaef6834',1,'sva']]],
-  ['so3jacf2_108',['SO3JacF2',['../namespacesva_1_1details.html#a883e8c0f6306d2bb332102eeb8b63bfc',1,'sva::details']]],
-  ['so3rightjacinv_109',['SO3RightJacInv',['../namespacesva.html#ad84f4918ff3ed3ac179509e74d1f7527',1,'sva']]],
-  ['so3rightjacinvdot_110',['SO3RightJacInvDot',['../namespacesva.html#a4991725f3279033485d5e4636ce5a794',1,'sva']]],
-  ['spacevecalg_111',['SpaceVecAlg',['../index.html',1,'(Global Namespace)'],['../SpaceVecAlg.html',1,'(Global Namespace)']]],
-  ['sqrt_112',['sqrt',['../namespacesva_1_1details.html#a133875c70a5d1e6e3e8d06be8f281318',1,'sva::details']]],
-  ['sqrtnewtonraphson_113',['sqrtNewtonRaphson',['../namespacesva_1_1details.html#af47c1a73daa47bf2c55b6596b718541e',1,'sva::details']]],
-  ['sva_114',['sva',['../namespacesva.html',1,'']]],
-  ['sva_5finternal_115',['sva_internal',['../namespacesva_1_1sva__internal.html',1,'sva']]]
+  ['left_20hand_20rule_0',['Handedness - Left Hand Rule',['../index.html#autotoc_md15',1,'']]],
+  ['lefthanded_1',['LeftHanded',['../namespacesva_1_1conversions.html#a6bf64591c3e46c0a00767a33150595d5',1,'sva::conversions']]],
+  ['linear_2',['linear',['../classsva_1_1AdmittanceVec.html#a1c0f0641914633acc08bdf719d18e0e0',1,'sva::AdmittanceVec::linear() const'],['../classsva_1_1AdmittanceVec.html#ad6a3382543852fe7968b4788127a2ca5',1,'sva::AdmittanceVec::linear()'],['../classsva_1_1ImpedanceVec.html#a4c08069f526706402142a0124315c528',1,'sva::ImpedanceVec::linear() const'],['../classsva_1_1ImpedanceVec.html#a565b05ca63420a7eafeb5e190e0e686d',1,'sva::ImpedanceVec::linear()'],['../classsva_1_1MotionVec.html#a40417eb6d52f859ebd73096ea375080e',1,'sva::MotionVec::linear() const'],['../classsva_1_1MotionVec.html#a16985b59c7905af7cb8774a6f0c4b3e2',1,'sva::MotionVec::linear()']]],
+  ['linearinvmul_3',['linearInvMul',['../classsva_1_1PTransform.html#a7d91d45d41db1ce53ca6104aa033162f',1,'sva::PTransform']]],
+  ['linearmul_4',['linearMul',['../classsva_1_1PTransform.html#a61f6aa92e48f305432add470ea25400b',1,'sva::PTransform']]],
+  ['linux_5',['Linux',['../index.html#autotoc_md13',1,'Arch Linux'],['../index.html#autotoc_md7',1,'Homebrew (macOS and Linux)']]],
+  ['lowertriangularinertia_6',['lowerTriangularInertia',['../classsva_1_1ABInertia.html#a4883ab9e1ec4b5f188a8030f1c664ff3',1,'sva::ABInertia::lowerTriangularInertia()'],['../classsva_1_1RBInertia.html#a7660a94150722ab58dd0399c673fca70',1,'sva::RBInertia::lowerTriangularInertia()']]],
+  ['lowertriangularmassmatrix_7',['lowerTriangularMassMatrix',['../classsva_1_1ABInertia.html#a392f25a6309f2b4045d73b5a7823ee37',1,'sva::ABInertia']]],
+  ['lts_2022_2004_2024_2004_2026_2004_8',['Ubuntu LTS (22.04, 24.04, 26.04)',['../index.html#autotoc_md6',1,'']]]
 ];

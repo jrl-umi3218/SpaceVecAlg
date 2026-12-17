@@ -1,19 +1,50 @@
 name: CI of SpaceVecAlg
 
+# Keep the workflow active for ignored-only changes so the required check
+# can report a successful build skip.
 on:
   push:
     branches:
-      - '**'
+      - 'master'
   pull_request:
     branches:
-      - '**'
+      - 'master'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: dorny/paths-filter@v4
+      id: filter
+      with:
+        filters: |
+          code:
+            - '.github/workflows/build.yml'
+            - 'binding/**'
+            - 'cmake/**'
+            - 'doc/**'
+            - 'include/**'
+            - 'src/**'
+            - 'tests/**'
+            - 'CMakeLists.txt'
+            - 'flake.nix'
+            - 'flake.lock'
+
   build:
+    needs: changes
+    # Only run the matrix when build-relevant files changed.
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04, macos-latest, windows-latest]
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, macos-latest, windows-latest]
         build-type: [Debug, RelWithDebInfo]
         compiler: [gcc, clang]
         exclude:
@@ -33,48 +64,28 @@ jobs:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
         ubuntu: |
-          apt: cython cython3 python-pytest python3-pytest python-numpy python3-numpy python-coverage python3-coverage python-setuptools python3-setuptools libeigen3-dev doxygen doxygen-latex libboost-all-dev
+          apt: python-pytest python3-pytest python-numpy python3-numpy python-coverage python3-coverage python-setuptools python3-setuptools libeigen3-dev doxygen doxygen-latex libboost-all-dev
+          pip: coverage pytest numpy nanobind typing_extensions
+          github:
+            - path: Simple-Robotics/nanoeigenpy
         macos: |
-          brew: eigen boost
-          pip: Cython coverage pytest numpy
+          brew: eigen boost gcc
+          pip: coverage pytest numpy nanobind typing_extensions
+          github:
+            - path: Simple-Robotics/nanoeigenpy
         windows: |
-          pip: Cython coverage pytest numpy
+          pip: coverage pytest numpy nanobind typing_extensions
           github:
             - path: eigen-mirror/eigen
               ref: 3.4.1
-        github: |
-          - path: jrl-umi3218/Eigen3ToPython
-        macos-options: -DPYTHON_BINDING:BOOL=OFF
-        windows-options: -DPYTHON_BINDING:BOOL=OFF
+            - path: Simple-Robotics/nanoeigenpy
     - name: Build and test
       uses: jrl-umi3218/github-actions/build-cmake-project@master
       with:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
-        macos-options: -DPYTHON_BINDING:BOOL=OFF
-        windows-options: -DPYTHON_BINDING:BOOL=OFF
-    - name: Upload documentation
-      # Only run on master branch and for one configuration
-      if: matrix.os == 'ubuntu-22.04' && matrix.build-type == 'RelWithDebInfo' && matrix.compiler == 'gcc' && github.ref == 'refs/heads/master'
-      run: |
-        set -x
-        git config --global user.name "JRL/IDH Continuous Integration Tool"
-        git config --global user.email "jrl-idh+ci@gmail.com"
-        cd $GITHUB_WORKSPACE
-        git remote set-url origin "https://gergondet:${{ secrets.GH_PAGES_TOKEN }}@github.com/${{ github.repository}}"
-        if `git fetch --depth=1 origin gh-pages:gh-pages`; then
-          sudo chown -R `whoami` build/
-          ls -lR $GITHUB_WORKSPACE
-          cd build/doc && $GITHUB_WORKSPACE/build/_deps/jrl-cmakemodules-src/github/update-doxygen-doc.sh -r $GITHUB_WORKSPACE -b $GITHUB_WORKSPACE/build
-        fi
-    - name: Slack Notification
-      if: failure()
-      uses: archive/github-actions-slack@master
-      with:
-        slack-bot-user-oauth-access-token: ${{ secrets.SLACK_BOT_TOKEN }}
-        slack-channel: '#ci'
-        slack-text: >
-          [SpaceVecAlg] Build *${{ matrix.os }}/${{ matrix.build-type }}* failed on ${{ github.ref }}
+        # FIXME: Missing boost dependencies to enable tests
+        windows-options: -DCMAKE_PREFIX_PATH=C:/devel/install -DBUILD_TESTING=OFF -DPYTHON_BINDING=OFF
   check:
     if: always()
     name: check-build
@@ -85,3 +96,4 @@ jobs:
       - uses: re-actors/alls-green@release/v1
         with:
           jobs: ${{ toJSON(needs) }}
+          allowed-skips: build

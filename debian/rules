@@ -11,7 +11,7 @@ TMP = $(CURDIR)/debian/tmp
 
 override_dh_auto_configure:
 	# DFETCHCONTENT_FULLY_DISCONNECTED=OFF allows use of FetchContent for jrl-cmakemodules
-	dh_auto_configure -- -DPYTHON_DEB_ROOT=$(TMP) -DFETCHCONTENT_FULLY_DISCONNECTED=OFF
+	dh_auto_configure -- -DPYTHON_BINDING=OFF -DBUILD_DOCUMENTATION=ON -DINSTALL_DOCUMENTATION=ON -DFETCHCONTENT_FULLY_DISCONNECTED=OFF
 
 override_dh_auto_install:
 	dh_auto_install

@@ -1,10 +1,5 @@
 *~
 *.pyc
-binding/python/sva/__init__.py
-binding/python/sva/sva.cpp
-binding/python/sva/*.so
-binding/python/setup.py
-binding/python/build
 *.swp
 CMakeLists.txt.user*
 *.autosave
@@ -12,3 +7,7 @@ build*
 .direnv/
 .cache/
 result
+compile_commands.json
+result
+result-doc
+.direnv/
